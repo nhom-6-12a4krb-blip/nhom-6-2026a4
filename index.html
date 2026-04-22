@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lớp 12A4 Thân Yêu Của Chúng Ta</title>
+    <link rel="stylesheet" href="na.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+
+    <header class="header">
+        <div class="logo">🌸 <span>12A4</span> Thân Yêu</div>
+        <nav class="nav">
+            <a href="#trangchu" class="nav-btn">Trang Chủ</a>
+            <a href="Thuvien.html">Thư Viện Ảnh</a>
+            <a href="loichuc.html">Lời Chúc Thầy Cô</a>
+        </nav>
+    </header>
+
+    <section class="banner" id="trangchu">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h1 class="animate-text">Lớp 12A4 Thân Yêu <br><span>Của Chúng Tôi!</span></h1>
+                <p>Kỷ Niệm Đầy Tự Hào - Thanh Xuân Rực Rỡ</p>
+                
+            </div>
+            <div class="banner-image">
+                <div class="img-wrapper">
+                    <img src="a1.jpg" alt="Ảnh tập thể lớp">
+                </div>
+            </div>
+        </div>
+        <div class="wave"></div>
+    </section>
+
+    <section class="activities">
+        <h2 class="section-title">📸 Khoảnh Khắc 12A4</h2>
+        <p class="section-subtitle">Nơi lưu giữ những nụ cười và kỉ niệm đẹp nhất</p>
+
+        <div class="card-container">
+            <div class="card">
+                <div class="img-box">
+                    <img src="a2.jpg" alt="Kỉ niệm 26/3">
+                    <div class="overlay">
+                        <a href="263.html">Xem album 26/3</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Kỉ Niệm 26/3</h3>
+                    <span>Sức trẻ & Nhiệt huyết</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="5.jpg" alt="Văn nghệ">
+                    <div class="overlay">
+                        <a href="nghethuat.html">Xem video Văn Nghệ</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Văn Nghệ Đặc Sắc</h3>
+                    <span>Cháy hết mình trên sân khấu</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="6.jpg" alt="Kỉ niệm 8/3">
+                    <div class="overlay">
+                        <a href="83.html">Xem ảnh 8/3</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Kỉ Niệm 8/3</h3>
+                    <span>Gửi trọn yêu thương</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="4.jpg" alt="Học tập">
+                    <div class="overlay">
+                        <a href="hoctap.html">Góc học tập</a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Học Tập</h3>
+                    <span>Nỗ lực vì tương lai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="music-container">
+        <button id="music-btn" class="music-control">
+            <span id="music-icon">🎵</span> <span id="music-text">Nghe nhạc lớp mình</span>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="ha.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <footer class="footer">
+        <p>📞 <strong>Hotline:</strong> 0966.657.409</p>
+        <p>✉️ <strong>Email:</strong> lop12a4@minhphong.edu.vn</p>
+        <p>📍 <strong>Địa điểm:</strong> Phòng 17 - Dãy nhà 3 lầu</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+        const musicText = document.getElementById('music-text');
+
+        musicBtn.addEventListener('click', function() {
+            if (bgMusic.paused) {
+                bgMusic.play()
+                .then(() => {
+                    musicIcon.innerText = "⏸️";
+                    musicText.innerText = "Đang phát...";
+                    musicBtn.classList.add('playing');
+                })
+                .catch(e => {
+                    console.log("Lỗi phát nhạc:", e);
+                    alert("Hãy kiểm tra lại file ha.mp3 trong thư mục nhé!");
+                });
+            } else {
+                bgMusic.pause();
+                musicIcon.innerText = "🎵";
+                musicText.innerText = "Nghe nhạc lớp mình";
+                musicBtn.classList.remove('playing');
+            }
+        });
+    </script>
+</body>
+</html>
